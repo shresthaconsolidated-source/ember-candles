@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EMBER — Hand-poured soy candles</title>
+<meta name="description" content="Hand-poured soy candles. Small batches, clean burn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120d0a;--ink:#f6ead8;--wax:#efe2cc;--flame:#ff9a3c;--amber:#e0782a;--muted:#a8957f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px 4vw;mix-blend-mode:difference;font-size:14px;letter-spacing:.04em}
+nav .logo{font-family:Fraunces,serif;font-weight:900;font-size:20px;letter-spacing:.12em}
+nav .links{display:flex;gap:28px}
+nav .btn{border:1px solid currentColor;border-radius:99px;padding:8px 16px}
+@media(max-width:700px){nav .links a:not(.btn){display:none}}
+
+/* ---------- HERO: object click momentum ---------- */
+#hero{position:relative;height:100vh;min-height:560px;overflow:hidden;
+  background:radial-gradient(ellipse at 62% 30%,#3a2112 0%,#1c120c 45%,#0d0907 100%);cursor:default;touch-action:pan-y}
+#hero .glow{position:absolute;width:60vmax;height:60vmax;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,150,60,.22),rgba(255,150,60,0) 60%);transform:translate(-50%,-50%)}
+#letters{position:absolute;inset:0;pointer-events:none}
+.L{position:absolute;font-family:Fraunces,serif;font-weight:900;line-height:1;color:var(--wax);
+  font-size:min(24vw,300px);will-change:transform;user-select:none;text-shadow:0 0 40px rgba(255,140,50,.15)}
+#rope{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#candle{position:absolute;left:0;top:0;width:130px;height:170px;cursor:grab;will-change:transform;touch-action:none;z-index:5}
+#candle:active{cursor:grabbing}
+#candle svg{width:100%;height:100%;overflow:visible}
+.flame{transform-origin:65px 38px;animation:flick .12s infinite alternate}
+@keyframes flick{from{transform:scale(1,1)}to{transform:scale(.94,1.06)}}
+#hero .copy{position:absolute;left:4vw;bottom:7vh;max-width:330px;font-size:14px;line-height:1.55;color:var(--muted)}
+#hero .copy b{color:var(--ink);font-weight:600}
+#hero .cta{display:inline-block;margin-top:16px;background:var(--amber);color:#1a0f08;padding:11px 20px;border-radius:99px;font-weight:600}
+#hero .meta{position:absolute;right:4vw;bottom:7vh;text-align:right;font-size:12px;color:var(--muted);line-height:1.8;letter-spacing:.06em}
+.hint{position:absolute;left:50%;top:13vh;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;transition:opacity .6s}
+
+/* ---------- AGENTIC BUILD ---------- */
+#build{position:relative;height:420vh;background:#f3ede4;color:#20170f}
+#build .stick{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#build .label{position:absolute;top:84px;left:4vw;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8a7a68}
+#build .count{position:absolute;top:84px;right:4vw;font-size:12px;color:#8a7a68;font-variant-numeric:tabular-nums}
+#stage{position:relative;width:1200px;height:720px;transform-origin:center center}
+#stage .grid{position:absolute;inset:0;border-radius:14px;background:#fff;
+  background-image:linear-gradient(#efe9e0 1px,transparent 1px),linear-gradient(90deg,#efe9e0 1px,transparent 1px);background-size:40px 40px;
+  box-shadow:0 30px 80px rgba(60,40,20,.15)}
+.el{position:absolute;opacity:0;transform-origin:center}
+.el .sel{position:absolute;inset:-4px;border:1.5px solid var(--c);border-radius:4px;opacity:0;pointer-events:none}
+.el .sel i{position:absolute;width:7px;height:7px;background:#fff;border:1.5px solid var(--c)}
+.el .sel i:nth-child(1){left:-4px;top:-4px}.el .sel i:nth-child(2){right:-4px;top:-4px}
+.el .sel i:nth-child(3){left:-4px;bottom:-4px}.el .sel i:nth-child(4){right:-4px;bottom:-4px}
+.cur{position:absolute;left:0;top:0;z-index:20;pointer-events:none;will-change:transform}
+.cur svg{width:20px;height:20px;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.cur span{position:absolute;left:14px;top:16px;background:var(--c);color:#fff;font-size:11px;font-weight:600;padding:3px 7px;border-radius:5px 5px 5px 0;white-space:nowrap}
+/* stage content styles */
+.s-logo{font-family:Fraunces,serif;font-weight:900;font-size:26px;letter-spacing:.14em}
+.s-nav{font-size:14px;color:#6b5c4c}
+.s-pill{background:#20170f;color:#f3ede4;border-radius:99px;padding:9px 18px;font-size:13px;font-weight:600}
+.s-h1{font-family:Fraunces,serif;font-weight:700;font-size:64px;line-height:1.02;letter-spacing:-.02em}
+.s-h1 em{font-style:italic;color:var(--amber)}
+.s-p{font-size:16px;line-height:1.55;color:#6b5c4c}
+.s-img{border-radius:12px;background-size:cover;background-position:center}
+.s-tag{background:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.s-price{font-family:Fraunces,serif;font-size:22px;font-weight:700}
+.s-card{background:#f7f2ea;border-radius:12px;padding:14px;font-size:13px;color:#6b5c4c}
+.s-card b{display:block;color:#20170f;font-size:15px;margin-bottom:4px}
+.s-btn{background:var(--amber);color:#1a0f08;border-radius:99px;padding:13px 24px;font-weight:600;font-size:15px}
+.s-stars{color:var(--amber);font-size:16px;letter-spacing:2px}
+.s-note{font-size:12px;color:#8a7a68;letter-spacing:.1em;text-transform:uppercase}
+
+/* ---------- SHOP ---------- */
+section.std{padding:120px 4vw}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+h2{font-family:Fraunces,serif;font-weight:700;font-size:clamp(36px,6vw,76px);line-height:1;letter-spacing:-.02em;margin-bottom:50px}
+h2 em{color:var(--amber)}
+.shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.prod{background:#1b130e;border-radius:16px;overflow:hidden;transition:transform .4s}
+.prod:hover{transform:translateY(-6px)}
+.prod .ph{aspect-ratio:4/5;background-size:cover;background-position:center;transition:transform .6s}
+.prod:hover .ph{transform:scale(1.04)}
+.prod .in{padding:18px 18px 22px;display:flex;justify-content:space-between;align-items:end}
+.prod h3{font-family:Fraunces,serif;font-size:22px;font-weight:700}
+.prod p{font-size:13px;color:var(--muted);margin-top:4px}
+.prod .pr{font-family:Fraunces,serif;font-size:22px;color:var(--flame)}
+.story{display:grid;grid-template-columns:1.1fr 1fr;gap:6vw;align-items:center}
+.story .ph{aspect-ratio:4/3;border-radius:18px;background:url(img/story.jpg) center/cover}
+.story p{font-size:18px;line-height:1.7;color:#d6c6b0;margin-bottom:18px}
+@media(max-width:800px){.story{grid-template-columns:1fr}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:22px;margin-top:40px}
+.facts div{border-top:1px solid #3a2b20;padding-top:16px}
+.facts b{font-family:Fraunces,serif;font-size:40px;color:var(--flame);display:block}
+.facts span{font-size:13px;color:var(--muted)}
+footer{padding:80px 4vw 40px;border-top:1px solid #2a1e16;display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px;color:var(--muted);font-size:14px}
+footer .big{font-family:Fraunces,serif;font-weight:900;font-size:clamp(60px,16vw,220px);color:#2a1e16;width:100%;line-height:.9;letter-spacing:.06em}
+.credit{font-size:11px;color:#5d4d40;width:100%}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#">EMBER</a>
+  <div class="links"><a href="#build">Studio</a><a href="#shop">Shop</a><a href="#story">Story</a><a class="btn" href="#shop">Shop candles</a></div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section id="hero">
+  <div class="glow" id="glow"></div>
+  <div class="hint" id="hint">Grab the candle · throw it</div>
+  <div id="letters"></div>
+  <svg id="rope"><path id="ropePath" fill="none" stroke="#c9a77a" stroke-width="2" stroke-linecap="round"/></svg>
+  <div id="candle" aria-label="Draggable candle">
+    <svg viewBox="0 0 130 170">
+      <defs>
+        <radialGradient id="fg" cx="50%" cy="70%" r="60%"><stop offset="0" stop-color="#fff6d8"/><stop offset=".45" stop-color="#ffc55a"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient>
+        <radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffb35a" stop-opacity=".55"/><stop offset="1" stop-color="#ffb35a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".25" stop-color="#fff" stop-opacity=".06"/><stop offset=".8" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient>
+        <linearGradient id="wax" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbefd9"/><stop offset="1" stop-color="#d9c3a0"/></linearGradient>
+      </defs>
+      <circle cx="65" cy="30" r="46" fill="url(#halo)"/>
+      <!-- jar -->
+      <rect x="18" y="58" width="94" height="106" rx="16" fill="url(#wax)"/>
+      <ellipse cx="65" cy="62" rx="44" ry="9" fill="#f7e6c8"/>
+      <ellipse cx="65" cy="62" rx="30" ry="5" fill="#ffd9a0" opacity=".55"/>
+      <rect x="14" y="48" width="102" height="118" rx="18" fill="url(#glass)" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
+      <rect x="30" y="96" width="70" height="44" rx="4" fill="#1e140e"/>
+      <text x="65" y="115" text-anchor="middle" font-family="Fraunces,serif" font-weight="900" font-size="13" letter-spacing="2.5" fill="#efe2cc">EMBER</text>
+      <text x="65" y="131" text-anchor="middle" font-family="Inter,sans-serif" font-size="7.5" letter-spacing="1.5" fill="#c9a77a">No.3 · CEDAR</text>
+      <rect x="22" y="60" width="6" height="96" rx="3" fill="#fff" opacity=".18"/>
+      <!-- wick + flame -->
+      <line x1="65" y1="61" x2="65" y2="48" stroke="#2a1a10" stroke-width="2"/>
+      <g id="flameG"><g class="flame"><path d="M65 8 C74 22 77 32 72 42 C69 48 61 48 58 42 C53 32 57 21 65 8Z" fill="url(#fg)"/>
+      <path d="M65 26 C69 33 69 38 67 42 C66 44 64 44 63 42 C61 38 62 32 65 26Z" fill="#fff8e6"/></g></g>
+    </svg>
+  </div>
+  <div class="copy"><b>Hand-poured soy candles.</b> Small batches, cotton wicks, a clean 50-hour burn. Go on, throw one. The thread always brings it home.<br><a class="cta" href="#shop">Shop the collection</a></div>
+  <div class="meta">SMALL BATCH · 100% SOY<br>50 HR BURN · COTTON WICK</div>
+</section>
+
+<!-- ============ AGENTIC BUILD ============ -->
+<section id="build">
+  <div class="stick">
+    <div class="label">The studio · built live as you scroll</div>
+    <div class="count" id="count">0 / 20 makers</div>
+    <div id="stage"><div class="grid"></div></div>
+  </div>
+</section>
+
+<!-- ============ SHOP ============ -->
+<section class="std" id="shop">
+  <div class="eyebrow">The collection</div>
+  <h2>Four scents. <em>One flame.</em></h2>
+  <div class="shop">
+    <a class="prod" href="#"><div class="ph" style="background-image:url(img/c1.jpg)"></div><div class="in"><div><h3>Linen Morning</h3><p>White tea · cotton · musk</p></div><div class="pr">$28</div></div></a>
+    <a class="prod" href="#"><div class="ph" style="background-image:url(img/c2.jpg)"></div><div class="in"><div><h3>Amber Hour</h3><p>Amber · vanilla · smoked oud</p></div><div class="pr">$32</div></div></a>
+    <a class="prod" href="#"><div class="ph" style="background-image:url(img/c4.jpg)"></div><div class="in"><div><h3>Quiet Room</h3><p>Unscented · pure soy</p></div><div class="pr">$22</div></div></a>
+    <a class="prod" href="#"><div class="ph" style="background-image:url(img/story.jpg)"></div><div class="in"><div><h3>Cedar No.3</h3><p>Cedar · pine · fireside</p></div><div class="pr">$30</div></div></a>
+  </div>
+</section>
+
+<section class="std" id="story">
+  <div class="story">
+    <div class="ph"></div>
+    <div>
+      <div class="eyebrow">Our story</div>
+      <h2 style="margin-bottom:26px">Poured slow, <em>burned slower.</em></h2>
+      <p>Every EMBER candle is poured by hand in small batches of forty. We use 100% soy wax, cotton wicks and fragrance oils free of phthalates, then let each jar cure for two weeks before it ships.</p>
+      <p>The result is an even melt pool, no tunnelling, and a scent that fills the room without shouting.</p>
+      <div class="facts"><div><b>50h</b><span>average burn time</span></div><div><b>40</b><span>jars per batch</span></div><div><b>14d</b><span>cure before shipping</span></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="big">EMBER</div>
+  <div>hello@ember.example<br>Ships worldwide</div>
+  <div>Instagram · TikTok · Pinterest</div>
+  <div>© 2026 EMBER Candle Co.</div>
+  <div class="credit">Photos: Unsplash &amp; Pexels (free licence). Demo site.</div>
+</footer>
+
+<script>
+/* ================= HERO PHYSICS ================= */
+(() => {
+  const hero = document.getElementById('hero'), lettersEl = document.getElementById('letters');
+  const candleEl = document.getElementById('candle'), ropePath = document.getElementById('ropePath');
+  const flameG = document.getElementById('flameG'), glow = document.getElementById('glow'), hint = document.getElementById('hint');
+  const WORD = 'EMBER';
+  let W, H, letters = [], anchor, L;
+  const C = { x: 0, y: 0, vx: 0, vy: 0, a: 0, va: 0, r: 62, drag: false };
+
+  function layout() {
+    W = hero.clientWidth; H = hero.clientHeight;
+    lettersEl.innerHTML = '';
+    const spans = [...WORD].map(ch => { const s = document.createElement('div'); s.className = 'L'; s.textContent = ch; lettersEl.appendChild(s); return s; });
+    const widths = spans.map(s => s.offsetWidth), total = widths.reduce((a, b) => a + b, 0) * 1.02;
+    let x = (W - total) / 2; const h = spans[0].offsetHeight, y = H * 0.5 - h / 2;
+    letters = spans.map((s, i) => { const o = { el: s, hx: x, hy: y, x: 0, y: 0, vx: 0, vy: 0, a: 0, va: 0, w: widths[i], h, r: Math.min(widths[i], h) * 0.42 }; x += widths[i] * 1.02; return o; });
+    anchor = { x: W * 0.64, y: -10 }; L = H * 0.42;
+    if (!C.init) { C.x = anchor.x; C.y = anchor.y + L; C.init = true; }
+  }
+  layout(); addEventListener('resize', layout);
+
+  // drag & throw
+  let hist = [];
+  const pt = e => { const r = hero.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() }; };
+  candleEl.addEventListener('pointerdown', e => { C.drag = true; candleEl.setPointerCapture(e.pointerId); const p = pt(e); C.ox = C.x - p.x; C.oy = C.y - p.y; hist = [p]; hint.style.opacity = 0; });
+  candleEl.addEventListener('pointermove', e => { if (!C.drag) return; const p = pt(e); hist.push(p); if (hist.length > 6) hist.shift(); C.x = p.x + C.ox; C.y = p.y + C.oy; });
+  const release = () => { if (!C.drag) return; C.drag = false; if (hist.length > 1) { const a = hist[0], b = hist[hist.length - 1], dt = Math.max(16, b.t - a.t) / 1000; C.vx = (b.x - a.x) / dt; C.vy = (b.y - a.y) / dt; C.va = C.vx * 0.02; } };
+  candleEl.addEventListener('pointerup', release); candleEl.addEventListener('pointercancel', release);
+  // click anywhere else = flick the candle toward the click
+  hero.addEventListener('pointerdown', e => { if (e.target.closest('#candle,a')) return; const p = pt(e); const dx = p.x - C.x, dy = p.y - C.y, d = Math.hypot(dx, dy) || 1; C.vx += dx / d * 1800; C.vy += dy / d * 1800; C.va += (dx > 0 ? 1 : -1) * 6; hint.style.opacity = 0; });
+
+  let last = performance.now();
+  function step(now) {
+    const dt = Math.min(0.033, (now - last) / 1000); last = now;
+    if (!C.drag) {
+      C.vy += 900 * dt;                         // gravity
+      C.vx *= Math.pow(0.55, dt); C.vy *= Math.pow(0.55, dt);
+      C.x += C.vx * dt; C.y += C.vy * dt;
+    }
+    // tether: rope can't stretch past L — yank back
+    let dx = C.x - anchor.x, dy = C.y - anchor.y, d = Math.hypot(dx, dy);
+    if (d > L) {
+      const nx = dx / d, ny = dy / d;
+      if (C.drag) { /* stretchy while held */ }
+      else {
+        C.x = anchor.x + nx * L; C.y = anchor.y + ny * L;
+        const vr = C.vx * nx + C.vy * ny;
+        if (vr > 0) { C.vx -= vr * nx * 1.55; C.vy -= vr * ny * 1.55; C.va -= vr * 0.01; } // snap back
+      }
+    }
+    // walls
+    if (!C.drag) {
+      if (C.x < C.r) { C.x = C.r; C.vx = Math.abs(C.vx) * 0.6; } if (C.x > W - C.r) { C.x = W - C.r; C.vx = -Math.abs(C.vx) * 0.6; }
+      if (C.y > H - C.r) { C.y = H - C.r; C.vy = -Math.abs(C.vy) * 0.5; }
+    }
+    // swing angle follows rope direction + spin
+    const target = -Math.atan2(C.x - anchor.x, C.y - anchor.y) * 0.9;
+    C.va += (target - C.a) * 18 * dt; C.va *= Math.pow(0.08, dt); C.a += C.va * dt;
+
+    // letters
+    const speed = Math.hypot(C.vx, C.vy);
+    letters.forEach(o => {
+      const cx = o.hx + o.x + o.w / 2, cy = o.hy + o.y + o.h / 2;
+      const ddx = cx - C.x, ddy = cy - C.y, dd = Math.hypot(ddx, ddy) || 1, min = o.r + C.r * 0.8;
+      if (dd < min) {
+        const nx = ddx / dd, ny = ddy / dd, push = min - dd;
+        o.x += nx * push; o.y += ny * push;
+        const k = Math.max(260, speed * 0.85);
+        o.vx += nx * k + C.vx * 0.35; o.vy += ny * k + C.vy * 0.35; o.va += (Math.random() - 0.5) * 14 + C.vx * 0.006;
+        if (!C.drag) { C.vx *= 0.82; C.vy *= 0.82; }
+      }
+      // spring home
+      o.vx += -o.x * 14 * dt; o.vy += -o.y * 14 * dt; o.va += -o.a * 12 * dt;
+      const damp = Math.pow(0.12, dt); o.vx *= damp; o.vy *= damp; o.va *= damp;
+      o.x += o.vx * dt; o.y += o.vy * dt; o.a += o.va * dt;
+      o.el.style.transform = `translate(${o.hx + o.x}px,${o.hy + o.y}px) rotate(${o.a}rad)`;
+    });
+
+    candleEl.style.transform = `translate(${C.x - 65}px,${C.y - 30}px) rotate(${C.a}rad)`;
+    candleEl.style.transformOrigin = '65px 30px';
+    // flame leans against motion
+    flameG.setAttribute('transform', `rotate(${Math.max(-35, Math.min(35, -C.vx * 0.03))} 65 44)`);
+    glow.style.left = C.x + 'px'; glow.style.top = C.y + 'px';
+    // rope: from anchor to candle top, sagging when slack
+    const tx = C.x, ty = C.y - 30 + 6; d = Math.hypot(tx - anchor.x, ty - anchor.y); const slack = Math.max(0, L - d) * 0.9;
+    const mx = (anchor.x + tx) / 2, my = (anchor.y + ty) / 2 + slack;
+    ropePath.setAttribute('d', `M${anchor.x},${anchor.y} Q${mx},${my} ${tx},${ty}`);
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+  // a little opening nudge so it swings on load
+  setTimeout(() => { C.vx = -900; }, 500);
+})();
+
+/* ================= AGENTIC BUILD ================= */
+(() => {
+  const stage = document.getElementById('stage'), sec = document.getElementById('build'), count = document.getElementById('count');
+  const makers = [['Maya','#e2552d'],['Leo','#2d7be2'],['Aarav','#16a37f'],['Sofia','#b03fd8'],['Kai','#e29a2d'],['Nora','#d83f7a'],['Ravi','#3fb8d8'],['Elena','#6b4fe2'],['Tomás','#2da34b'],['Yuki','#e2442d'],['Ines','#a37f16'],['Omar','#2d5ee2'],['Priya','#d8553f'],['Jonah','#119e9e'],['Lena','#c23fd8'],['Sam','#5e8f1a'],['Anika','#e2742d'],['Felix','#3f6bd8'],['Zara','#d83f9e'],['Theo','#7a5a3a']];
+  const B = (x, y, w, h, html, cls = '', img = '') => ({ x, y, w, h, html, cls, img });
+  // the page the makers assemble (1200x720 artboard)
+  const els = [
+    B(40, 34, 150, 34, 'EMBER', 's-logo'),
+    B(520, 40, 360, 24, '<span style="margin-right:28px">Scents</span><span style="margin-right:28px">Gifts</span><span style="margin-right:28px">Studio</span>Journal', 's-nav'),
+    B(1030, 30, 130, 40, 'Shop now →', 's-pill'),
+    B(40, 120, 560, 140, 'Light that<br>smells like <em>home.</em>', 's-h1'),
+    B(40, 290, 470, 80, 'Hand-poured soy candles in small batches. Cotton wicks, clean 50-hour burn, poured and cured for two weeks before they reach you.', 's-p'),
+    B(40, 400, 190, 50, 'Shop the collection', 's-btn'),
+    B(250, 408, 200, 36, '★★★★★ <span style="color:#6b5c4c;font-size:13px;letter-spacing:0">2,140 reviews</span>', 's-stars'),
+    B(640, 110, 300, 400, '', 's-img', 'img/c2.jpg'),
+    B(960, 110, 200, 190, '', 's-img', 'img/c1.jpg'),
+    B(960, 320, 200, 190, '', 's-img', 'img/c4.jpg'),
+    B(660, 128, 120, 30, 'Bestseller', 's-tag'),
+    B(978, 470, 90, 30, '$28', 's-tag'),
+    B(40, 500, 270, 90, '<b>100% soy wax</b>Plant-based, slow and even melt.', 's-card'),
+    B(330, 500, 270, 90, '<b>Cotton wicks</b>No lead, no soot, no tunnelling.', 's-card'),
+    B(640, 530, 300, 60, '<b>Gift-ready</b>Every jar ships in a recycled box.', 's-card'),
+    B(960, 530, 200, 60, '<b>Free shipping</b>On orders over $60.', 's-card'),
+    B(40, 630, 300, 30, 'Small batch · 40 jars each', 's-note'),
+    B(380, 624, 160, 40, '<span style="font-size:13px;color:#8a7a68;font-family:Inter">from</span> $22', 's-price'),
+    B(700, 630, 260, 30, 'Cedar · Amber · Linen · Quiet', 's-note'),
+    B(1000, 624, 160, 40, 'Join the list', 's-pill'),
+  ];
+  els.forEach((e, i) => {
+    const d = document.createElement('div'); d.className = 'el ' + e.cls; const c = makers[i % makers.length][1];
+    d.style.cssText = `left:${e.x}px;top:${e.y}px;width:${e.w}px;height:${e.h}px;--c:${c};` + (e.img ? `background-image:url(${e.img})` : '');
+    d.innerHTML = e.html + '<div class="sel"><i></i><i></i><i></i><i></i></div>';
+    stage.appendChild(d); e.el = d; e.sel = d.querySelector('.sel'); e.c = c;
+  });
+  const curs = makers.map(([n, c], i) => {
+    const d = document.createElement('div'); d.className = 'cur'; d.style.setProperty('--c', c);
+    d.innerHTML = `<svg viewBox="0 0 20 20"><path d="M2 1 L2 16 L6 12 L9 19 L12 18 L9 11 L15 11 Z" fill="${c}" stroke="#fff" stroke-width="1.2"/></svg><span>${n}</span>`;
+    stage.appendChild(d);
+    const ang = i / makers.length * Math.PI * 2; // start positions around the artboard
+    return { el: d, sx: 600 + Math.cos(ang) * 900, sy: 360 + Math.sin(ang) * 600 };
+  });
+  const ease = t => t < 0 ? 0 : t > 1 ? 1 : 1 - Math.pow(1 - t, 3);
+  function fit() { const s = Math.min(innerWidth * 0.92 / 1200, (innerHeight - 130) / 720); stage.style.transform = `scale(${s})`; stage.style.marginTop = '40px'; }
+  fit(); addEventListener('resize', fit);
+  function render() {
+    const r = sec.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (sec.offsetHeight - innerHeight)));
+    const N = els.length; let placed = 0;
+    els.forEach((e, i) => {
+      const t0 = 0.04 + i / N * 0.8, dur = 0.07;          // this element's time slot
+      const fly = ease((p - (t0 - dur)) / dur);            // cursor flying to target
+      const pop = ease((p - t0) / 0.05);                   // element appearing
+      const hold = (p - t0) / 0.06;                        // selection box visible briefly
+      const cu = curs[i % curs.length];
+      const tx = e.x + e.w * 0.85, ty = e.y + e.h * 0.75;
+      // cursor: from start → target, then drift off after placing
+      const leave = ease((p - (t0 + 0.06)) / 0.12);
+      const cx = cu.sx + (tx - cu.sx) * fly, cy = cu.sy + (ty - cu.sy) * fly;
+      const ox = cx + (cu.sx - cx) * leave * 0.35, oy = cy + (cu.sy - cy) * leave * 0.35;
+      cu.el.style.transform = `translate(${ox}px,${oy}px)`;
+      cu.el.style.opacity = p > 0.97 ? 0 : 1;
+      e.el.style.opacity = pop;
+      e.el.style.transform = `scale(${0.85 + 0.15 * pop})`;
+      e.sel.style.opacity = pop > 0 && hold < 1 && hold > 0 ? 1 : 0;
+      if (pop > 0.5) placed++;
+    });
+    count.textContent = `${Math.min(20, placed)} / 20 makers · ${placed} of ${N} pieces placed`;
+    requestAnimationFrame(render);
+  }
+  requestAnimationFrame(render);
+})();
+</script>
+</body>
+</html>
