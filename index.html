@@ -6,19 +6,17 @@
 <title>EMBER — Hand-poured soy candles</title>
 <meta name="description" content="Hand-poured soy candles. Small batches, clean burn.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#120d0a;--ink:#f6ead8;--wax:#efe2cc;--flame:#ff9a3c;--amber:#e0782a;--muted:#a8957f}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px 4vw;mix-blend-mode:difference;font-size:14px;letter-spacing:.04em}
+nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:18px 4vw;mix-blend-mode:difference;color:#fff;font-size:14px;letter-spacing:.04em}
 nav .logo{font-family:Fraunces,serif;font-weight:900;font-size:20px;letter-spacing:.12em}
 nav .links{display:flex;gap:28px}
 nav .btn{border:1px solid currentColor;border-radius:99px;padding:8px 16px}
 @media(max-width:700px){nav .links a:not(.btn){display:none}}
-
 /* ---------- HERO: object click momentum ---------- */
 #hero{position:relative;height:100vh;min-height:560px;overflow:hidden;
   background:radial-gradient(ellipse at 62% 30%,#3a2112 0%,#1c120c 45%,#0d0907 100%);cursor:default;touch-action:pan-y}
@@ -39,73 +37,83 @@ nav .btn{border:1px solid currentColor;border-radius:99px;padding:8px 16px}
 #hero .meta{position:absolute;right:4vw;bottom:7vh;text-align:right;font-size:12px;color:var(--muted);line-height:1.8;letter-spacing:.06em}
 .hint{position:absolute;left:50%;top:13vh;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;transition:opacity .6s}
 
-/* ---------- AGENTIC BUILD ---------- */
-#build{position:relative;height:420vh;background:#f3ede4;color:#20170f}
-#build .stick{position:sticky;top:0;height:100vh;overflow:hidden;clip-path:inset(70px 0 0 0);display:flex;align-items:center;justify-content:center}
-#build .label{position:absolute;top:84px;left:4vw;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8a7a68}
-#build .count{position:absolute;top:84px;right:4vw;font-size:12px;color:#8a7a68;font-variant-numeric:tabular-nums}
-#stage{position:relative;width:1200px;height:720px;transform-origin:center center}
-#stage .grid{position:absolute;inset:0;border-radius:14px;background:#fff;
-  background-image:linear-gradient(#efe9e0 1px,transparent 1px),linear-gradient(90deg,#efe9e0 1px,transparent 1px);background-size:40px 40px;
-  box-shadow:0 30px 80px rgba(60,40,20,.15)}
-.el{position:absolute;opacity:0;transform-origin:center}
-.el .sel{position:absolute;inset:-4px;border:1.5px solid var(--c);border-radius:4px;opacity:0;pointer-events:none}
-.el .sel i{position:absolute;width:7px;height:7px;background:#fff;border:1.5px solid var(--c)}
-.el .sel i:nth-child(1){left:-4px;top:-4px}.el .sel i:nth-child(2){right:-4px;top:-4px}
-.el .sel i:nth-child(3){left:-4px;bottom:-4px}.el .sel i:nth-child(4){right:-4px;bottom:-4px}
-.cur{position:absolute;left:0;top:0;z-index:20;pointer-events:none;will-change:transform}
-.cur svg{width:20px;height:20px;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
-.cur span{position:absolute;left:14px;top:16px;background:var(--c);color:#fff;font-size:11px;font-weight:600;padding:3px 7px;border-radius:5px 5px 5px 0;white-space:nowrap}
-/* stage content styles */
-.s-logo{font-family:Fraunces,serif;font-weight:900;font-size:26px;letter-spacing:.14em}
-.s-nav{font-size:14px;color:#6b5c4c}
-.s-pill{background:#20170f;color:#f3ede4;border-radius:99px;padding:9px 18px;font-size:13px;font-weight:600}
-.s-h1{font-family:Fraunces,serif;font-weight:700;font-size:64px;line-height:1.02;letter-spacing:-.02em}
-.s-h1 em{font-style:italic;color:var(--amber)}
-.s-p{font-size:16px;line-height:1.55;color:#6b5c4c}
-.s-img{border-radius:12px;background-size:cover;background-position:center}
-.s-tag{background:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.08)}
-.s-price{font-family:Fraunces,serif;font-size:22px;font-weight:700}
-.s-card{background:#f7f2ea;border-radius:12px;padding:14px;font-size:13px;color:#6b5c4c}
-.s-card b{display:block;color:#20170f;font-size:15px;margin-bottom:4px}
-.s-btn{background:var(--amber);color:#1a0f08;border-radius:99px;padding:13px 24px;font-weight:600;font-size:15px}
-.s-stars{color:var(--amber);font-size:16px;letter-spacing:2px}
-.s-note{font-size:12px;color:#8a7a68;letter-spacing:.1em;text-transform:uppercase}
 
-/* ---------- SHOP ---------- */
-section.std{padding:120px 4vw}
-.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
-h2{font-family:Fraunces,serif;font-weight:700;font-size:clamp(36px,6vw,76px);line-height:1;letter-spacing:-.02em;margin-bottom:50px}
-h2 em{color:var(--amber)}
-.shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
-.prod{background:#1b130e;border-radius:16px;overflow:hidden;transition:transform .4s}
-.prod:hover{transform:translateY(-6px)}
-.prod .ph{aspect-ratio:4/5;background-size:cover;background-position:center;transition:transform .6s}
-.prod:hover .ph{transform:scale(1.04)}
-.prod .in{padding:18px 18px 22px;display:flex;justify-content:space-between;align-items:end}
-.prod h3{font-family:Fraunces,serif;font-size:22px;font-weight:700}
-.prod p{font-size:13px;color:var(--muted);margin-top:4px}
-.prod .pr{font-family:Fraunces,serif;font-size:22px;color:var(--flame)}
-.story{display:grid;grid-template-columns:1.1fr 1fr;gap:6vw;align-items:center}
-.story .ph{aspect-ratio:4/3;border-radius:18px;background:url(img/story.jpg) center/cover}
-.story p{font-size:18px;line-height:1.7;color:#d6c6b0;margin-bottom:18px}
-@media(max-width:800px){.story{grid-template-columns:1fr}}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:22px;margin-top:40px}
-.facts div{border-top:1px solid #3a2b20;padding-top:16px}
-.facts b{font-family:Fraunces,serif;font-size:40px;color:var(--flame);display:block}
-.facts span{font-size:13px;color:var(--muted)}
-footer{padding:80px 4vw 40px;border-top:1px solid #2a1e16;display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px;color:var(--muted);font-size:14px}
-footer .big{font-family:Fraunces,serif;font-weight:900;font-size:clamp(60px,16vw,220px);color:#2a1e16;width:100%;line-height:.9;letter-spacing:.06em}
-.credit{font-size:11px;color:#5d4d40;width:100%}
+/* ---------- SCENES (built by cursors) ---------- */
+.scene{position:relative}
+.scene .stick{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.scene.light{background:#f3ede4;color:#20170f}
+.scene.light .stick{background-image:linear-gradient(#e9e1d5 1px,transparent 1px),linear-gradient(90deg,#e9e1d5 1px,transparent 1px);background-size:44px 44px}
+.scene.dark .stick{background:radial-gradient(ellipse at 50% 40%,#24170f,#120d0a 70%)}
+.wrap{width:min(1180px,92vw);padding-top:56px}
+.center{text-align:center}
+.pc{position:relative;will-change:transform,opacity}
+.pc .sel{position:absolute;inset:-5px;border:1.5px solid var(--c);border-radius:5px;pointer-events:none;opacity:0;z-index:3}
+.pc .sel i{position:absolute;width:7px;height:7px;background:#fff;border:1.5px solid var(--c)}
+.pc .sel i:nth-child(1){left:-4px;top:-4px}.pc .sel i:nth-child(2){right:-4px;top:-4px}.pc .sel i:nth-child(3){left:-4px;bottom:-4px}.pc .sel i:nth-child(4){right:-4px;bottom:-4px}
+.cur{position:absolute;left:0;top:0;z-index:40;pointer-events:none;will-change:transform;opacity:0}
+.cur svg{width:20px;height:20px;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.cur span{position:absolute;left:14px;top:16px;background:var(--c);color:#fff;font-size:11px;font-weight:600;padding:3px 7px;border-radius:5px 5px 5px 0;white-space:nowrap}
+.log{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.06em;padding:7px 14px;border-radius:99px;background:rgba(0,0,0,.55);color:#f6ead8;white-space:nowrap;z-index:50;font-variant-numeric:tabular-nums}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;display:inline-block}
+.h2{font-family:Fraunces,serif;font-weight:700;font-size:clamp(30px,4.6vw,64px);line-height:1.02;letter-spacing:-.02em;margin-bottom:12px}
+.h2 em,.word.em{color:var(--amber);font-style:italic}
+.sub{font-size:clamp(14px,1.3vw,17px);color:var(--muted);margin-bottom:26px;max-width:560px}
+.center .sub{margin-left:auto;margin-right:auto}
+.scene.light .sub,.scene.light .eyebrow{color:#7d6c5a}
+.bigline{display:flex;flex-wrap:wrap;justify-content:center;gap:0 .28em;font-family:Fraunces,serif;font-weight:900;font-size:clamp(40px,8vw,118px);line-height:1.02;letter-spacing:-.02em;margin:6px 0 22px}
+.badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.badge{border:1px solid #4a372a;border-radius:99px;padding:9px 16px;font-size:13px;color:#e8d8c2}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{display:flex;flex-direction:column;gap:8px;position:relative}
+.c-ph .ph{aspect-ratio:4/5;border-radius:14px;background-size:cover;background-position:center;box-shadow:0 16px 40px rgba(60,40,20,.18)}
+.c-tx h3{font-family:Fraunces,serif;font-size:20px;font-weight:700}
+.c-tx p{font-size:12.5px;color:#7d6c5a;margin-top:2px}
+.c-pr{position:absolute;top:12px;left:12px;background:#fff;border-radius:99px;padding:5px 12px;font-family:Fraunces,serif;font-weight:700;font-size:16px;box-shadow:0 4px 14px rgba(0,0,0,.12);z-index:2}
+.c-btn{align-self:flex-start;background:#20170f;color:#f3ede4;border-radius:99px;padding:8px 15px;font-size:12.5px;font-weight:600}
+.story{display:grid;grid-template-columns:1fr 1.05fr;gap:5vw;align-items:center}
+.st-ph{aspect-ratio:4/5;max-height:70vh;border-radius:18px;background:url(img/story.jpg) center/cover}
+.para p{font-size:clamp(14px,1.25vw,17px);line-height:1.65;color:#d6c6b0;margin-bottom:12px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}
+.fact{border-top:1px solid #3a2b20;padding-top:12px}
+.fact b{font-family:Fraunces,serif;font-size:clamp(28px,3vw,40px);color:var(--flame);display:block}
+.fact span{font-size:12.5px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:18px 0 18px}
+.step{background:#fff;border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(60,40,20,.08)}
+.step i{font-style:normal;font-family:Fraunces,serif;color:var(--amber);font-size:14px;font-weight:700}
+.step b{display:block;font-family:Fraunces,serif;font-size:22px;margin:4px 0}
+.step span{font-size:13px;color:#7d6c5a;line-height:1.5}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.review{background:#20170f;color:#f3ede4;border-radius:14px;padding:18px}
+.review .stars{color:var(--flame);letter-spacing:2px;font-size:14px}
+.review p{font-family:Fraunces,serif;font-size:17px;line-height:1.35;margin:6px 0}
+.review span{font-size:12px;color:#a8957f}
+.form{display:flex;gap:10px;justify-content:center;margin:6px 0 10px}
+.inp{width:min(340px,60vw);text-align:left;border:1px solid #4a372a;border-radius:99px;padding:13px 18px;color:#8a7a68;font-size:14px}
+.jbtn{background:var(--amber);color:#1a0f08;border-radius:99px;padding:13px 24px;font-weight:600}
+.giant{display:flex;justify-content:center;font-family:Fraunces,serif;font-weight:900;font-size:clamp(80px,19vw,260px);line-height:.95;color:#2e2118;letter-spacing:.04em}
+.flinks{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;font-size:13px;color:var(--muted)}
+.credit{font-size:11px;color:#5d4d40;margin-top:12px;display:inline-block}
+@media(max-width:800px){
+ .wrap{padding-top:64px}
+ .grid4{grid-template-columns:repeat(2,1fr);gap:12px}
+ .c-ph .ph{aspect-ratio:1/1}
+ .c-tx h3{font-size:16px}.c-tx p{display:none}
+ .c-btn{padding:6px 11px;font-size:11px}
+ .c-pr{font-size:13px;padding:3px 9px}
+ .h2{font-size:30px}.sub{margin-bottom:14px}
+ .story{grid-template-columns:1fr;gap:16px}.st-ph{aspect-ratio:16/9;max-height:26vh}
+ .steps{grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0}.step{padding:12px}.step b{font-size:17px}.step span{font-size:11.5px}
+ .reviews{grid-template-columns:1fr;gap:8px}.review{padding:10px 14px}.review p{font-size:14px}
+ .reviews .review:nth-child(3){display:none}
+}
+@media(max-height:760px) and (min-width:801px){.c-ph .ph{aspect-ratio:1/1}.h2{font-size:44px}}
 </style>
 </head>
 <body>
-
 <nav>
   <a class="logo" href="#">EMBER</a>
-  <div class="links"><a href="#build">Studio</a><a href="#shop">Shop</a><a href="#story">Story</a><a class="btn" href="#shop">Shop candles</a></div>
+  <div class="links"><a href="#studio">Studio</a><a href="#shop">Shop</a><a href="#story">Story</a><a class="btn" href="#shop">Shop candles</a></div>
 </nav>
-
 <!-- ============ HERO ============ -->
 <section id="hero">
   <div class="glow" id="glow"></div>
@@ -140,48 +148,13 @@ footer .big{font-family:Fraunces,serif;font-weight:900;font-size:clamp(60px,16vw
   <div class="meta">SMALL BATCH · 100% SOY<br>50 HR BURN · COTTON WICK</div>
 </section>
 
-<!-- ============ AGENTIC BUILD ============ -->
-<section id="build">
-  <div class="stick">
-    <div class="label">The studio · built live as you scroll</div>
-    <div class="count" id="count">0 / 20 makers</div>
-    <div id="stage"><div class="grid"></div></div>
-  </div>
-</section>
 
-<!-- ============ SHOP ============ -->
-<section class="std" id="shop">
-  <div class="eyebrow">The collection</div>
-  <h2>Four scents. <em>One flame.</em></h2>
-  <div class="shop">
-    <a class="prod" href="#"><div class="ph" style="background-image:url(img/c1.jpg)"></div><div class="in"><div><h3>Linen Morning</h3><p>White tea · cotton · musk</p></div><div class="pr">$28</div></div></a>
-    <a class="prod" href="#"><div class="ph" style="background-image:url(img/amber.jpg)"></div><div class="in"><div><h3>Amber Hour</h3><p>Amber · vanilla · smoked oud</p></div><div class="pr">$32</div></div></a>
-    <a class="prod" href="#"><div class="ph" style="background-image:url(img/c4.jpg)"></div><div class="in"><div><h3>Quiet Room</h3><p>Unscented · pure soy</p></div><div class="pr">$22</div></div></a>
-    <a class="prod" href="#"><div class="ph" style="background-image:url(img/story.jpg)"></div><div class="in"><div><h3>Cedar No.3</h3><p>Cedar · pine · fireside</p></div><div class="pr">$30</div></div></a>
-  </div>
-</section>
-
-<section class="std" id="story">
-  <div class="story">
-    <div class="ph"></div>
-    <div>
-      <div class="eyebrow">Our story</div>
-      <h2 style="margin-bottom:26px">Poured slow, <em>burned slower.</em></h2>
-      <p>Every EMBER candle is poured by hand in small batches of forty. We use 100% soy wax, cotton wicks and fragrance oils free of phthalates, then let each jar cure for two weeks before it ships.</p>
-      <p>The result is an even melt pool, no tunnelling, and a scent that fills the room without shouting.</p>
-      <div class="facts"><div><b>50h</b><span>average burn time</span></div><div><b>40</b><span>jars per batch</span></div><div><b>14d</b><span>cure before shipping</span></div></div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="big">EMBER</div>
-  <div>hello@ember.example<br>Ships worldwide</div>
-  <div>Instagram · TikTok · Pinterest</div>
-  <div>© 2026 EMBER Candle Co.</div>
-  <div class="credit">Photos: Unsplash &amp; Pexels (free licence). Demo site.</div>
-</footer>
-
+<section class="scene dark" id="studio"><div class="stick"><div class="wrap center"><div class="pc eyebrow" data-label="label">The studio</div><div class="bigline"><div class="pc word" data-label="word &quot;Every&quot;">Every</div><div class="pc word em" data-label="word &quot;candle&quot;">candle</div><div class="pc word" data-label="word &quot;on&quot;">on</div><div class="pc word" data-label="word &quot;this&quot;">this</div><div class="pc word" data-label="word &quot;page&quot;">page</div><div class="pc word" data-label="word &quot;is&quot;">is</div><div class="pc word" data-label="word &quot;placed&quot;">placed</div><div class="pc word" data-label="word &quot;by&quot;">by</div><div class="pc word em" data-label="word &quot;hand.&quot;">hand.</div></div><div class="pc sub" data-label="subtitle">Keep scrolling. Twenty makers build the whole shop in front of you.</div><div class="badges"><div class="pc badge" data-label="100% soy wax">100% soy wax</div><div class="pc badge" data-label="Cotton wicks">Cotton wicks</div><div class="pc badge" data-label="50 hour burn">50 hour burn</div><div class="pc badge" data-label="Small batch">Small batch</div></div></div></div></section>
+<section class="scene light" id="shop"><div class="stick"><div class="wrap"><div class="pc eyebrow" data-label="label">The everyday collection</div><div class="pc h2" data-label="headline">Four scents. <em>One flame.</em></div><div class="pc sub" data-label="subtitle">Our bestsellers, each one carried in and set down by hand.</div><div class="grid4"><div class="card"><div class="pc c-ph" data-label="Linen Morning photo"><div class="ph" style="background-image:url(img/p12349435.jpg)"></div></div><div class="pc c-tx" data-label="Linen Morning name"><h3>Linen Morning</h3><p>White tea · cotton · musk</p></div><div class="pc c-pr" data-label="Linen Morning price">$28</div><div class="pc c-btn" data-label="Linen Morning button">Add to cart</div></div><div class="card"><div class="pc c-ph" data-label="Amber Hour photo"><div class="ph" style="background-image:url(img/amber.jpg)"></div></div><div class="pc c-tx" data-label="Amber Hour name"><h3>Amber Hour</h3><p>Amber · vanilla · smoked oud</p></div><div class="pc c-pr" data-label="Amber Hour price">$32</div><div class="pc c-btn" data-label="Amber Hour button">Add to cart</div></div><div class="card"><div class="pc c-ph" data-label="Quiet Room photo"><div class="ph" style="background-image:url(img/p6255810.jpg)"></div></div><div class="pc c-tx" data-label="Quiet Room name"><h3>Quiet Room</h3><p>Unscented · pure soy</p></div><div class="pc c-pr" data-label="Quiet Room price">$22</div><div class="pc c-btn" data-label="Quiet Room button">Add to cart</div></div><div class="card"><div class="pc c-ph" data-label="Cedar No.3 photo"><div class="ph" style="background-image:url(img/p7796988.jpg)"></div></div><div class="pc c-tx" data-label="Cedar No.3 name"><h3>Cedar No.3</h3><p>Cedar · pine · fireside</p></div><div class="pc c-pr" data-label="Cedar No.3 price">$30</div><div class="pc c-btn" data-label="Cedar No.3 button">Add to cart</div></div></div></div></div></section>
+<section class="scene light" id="evening"><div class="stick"><div class="wrap"><div class="pc eyebrow" data-label="label">The evening collection</div><div class="pc h2" data-label="headline">For after <em>dark.</em></div><div class="pc sub" data-label="subtitle">Deeper, smokier, poured in small runs of forty.</div><div class="grid4"><div class="card"><div class="pc c-ph" data-label="Night Library photo"><div class="ph" style="background-image:url(img/p7407308.jpg)"></div></div><div class="pc c-tx" data-label="Night Library name"><h3>Night Library</h3><p>Leather · tobacco · old paper</p></div><div class="pc c-pr" data-label="Night Library price">$34</div><div class="pc c-btn" data-label="Night Library button">Add to cart</div></div><div class="card"><div class="pc c-ph" data-label="Rose Ember photo"><div class="ph" style="background-image:url(img/p7815071.jpg)"></div></div><div class="pc c-tx" data-label="Rose Ember name"><h3>Rose Ember</h3><p>Rose · pink pepper · smoke</p></div><div class="pc c-pr" data-label="Rose Ember price">$34</div><div class="pc c-btn" data-label="Rose Ember button">Add to cart</div></div><div class="card"><div class="pc c-ph" data-label="Harvest photo"><div class="ph" style="background-image:url(img/p19202515.jpg)"></div></div><div class="pc c-tx" data-label="Harvest name"><h3>Harvest</h3><p>Apple · clove · brown sugar</p></div><div class="pc c-pr" data-label="Harvest price">$30</div><div class="pc c-btn" data-label="Harvest button">Add to cart</div></div><div class="card"><div class="pc c-ph" data-label="Desert Dusk photo"><div class="ph" style="background-image:url(img/p7004682.jpg)"></div></div><div class="pc c-tx" data-label="Desert Dusk name"><h3>Desert Dusk</h3><p>Sandalwood · fig · sage</p></div><div class="pc c-pr" data-label="Desert Dusk price">$32</div><div class="pc c-btn" data-label="Desert Dusk button">Add to cart</div></div></div></div></div></section>
+<section class="scene dark" id="story"><div class="stick"><div class="wrap story"><div class="pc st-ph" data-label="story photo"></div><div><div class="pc eyebrow" data-label="label">Our story</div><div class="pc h2" data-label="headline">Poured slow, <em>burned slower.</em></div><div class="pc para" data-label="paragraph 1"><p>Every EMBER candle is poured by hand in batches of forty: 100% soy wax, cotton wicks, phthalate-free oils.</p></div><div class="pc para" data-label="paragraph 2"><p>Each jar cures for two weeks before it ships, for an even melt and a scent that fills the room without shouting.</p></div><div class="facts"><div class="pc fact" data-label="fact 50h"><b>50h</b><span>burn time</span></div><div class="pc fact" data-label="fact 40"><b>40</b><span>jars a batch</span></div><div class="pc fact" data-label="fact 14d"><b>14d</b><span>cure time</span></div></div></div></div></div></section>
+<section class="scene light" id="made"><div class="stick"><div class="wrap"><div class="pc eyebrow" data-label="label">How it is made</div><div class="pc h2" data-label="headline">Four steps. <em>No shortcuts.</em></div><div class="steps"><div class="pc step" data-label="step Melt"><i>01</i><b>Melt</b><span>Soy flakes melted low and slow at 80°C.</span></div><div class="pc step" data-label="step Scent"><i>02</i><b>Scent</b><span>Oils folded in by hand at exactly 85°C.</span></div><div class="pc step" data-label="step Pour"><i>03</i><b>Pour</b><span>Poured into warmed amber glass, wick centred.</span></div><div class="pc step" data-label="step Cure"><i>04</i><b>Cure</b><span>Two weeks on the shelf before it's yours.</span></div></div><div class="reviews"><div class="pc review" data-label="review Priya, London"><div class="stars">★★★★★</div><p>“The only candle that doesn't give me a headache.”</p><span>Priya, London</span></div><div class="pc review" data-label="review Jonah, Austin"><div class="stars">★★★★★</div><p>“Amber Hour smells like a hotel lobby in the best way.”</p><span>Jonah, Austin</span></div><div class="pc review" data-label="review Ines, Lisbon"><div class="stars">★★★★★</div><p>“Burned for weeks. Even melt every time.”</p><span>Ines, Lisbon</span></div></div></div></div></section>
+<section class="scene dark" id="join"><div class="stick"><div class="wrap center"><div class="pc eyebrow" data-label="label">Join the list</div><div class="pc h2" data-label="headline">First pick of every <em>new batch.</em></div><div class="form"><div class="pc inp" data-label="email box"><span>your@email.com</span></div><div class="pc jbtn" data-label="join button">Join</div></div><div class="giant"><div class="pc gl" data-label="letter E">E</div><div class="pc gl" data-label="letter M">M</div><div class="pc gl" data-label="letter B">B</div><div class="pc gl" data-label="letter E">E</div><div class="pc gl" data-label="letter R">R</div></div><div class="flinks"><div class="pc fl" data-label="Instagram">Instagram</div><div class="pc fl" data-label="TikTok">TikTok</div><div class="pc fl" data-label="Pinterest">Pinterest</div><div class="pc fl" data-label="Ships worldwide">Ships worldwide</div><div class="pc fl" data-label="© 2026 EMBER">© 2026 EMBER</div></div><div class="pc credit" data-label="credits">Photos: Pexels &amp; Unsplash (free licence). Demo site.</div></div></div></section>
 <script>
 /* ================= HERO PHYSICS ================= */
 (() => {
@@ -277,76 +250,91 @@ footer .big{font-family:Fraunces,serif;font-weight:900;font-size:clamp(60px,16vw
   setTimeout(() => { C.vx = -900; }, 500);
 })();
 
-/* ================= AGENTIC BUILD ================= */
+
+
+/* ================= SCENES: everything carried in by 20 cursors ================= */
 (() => {
-  const stage = document.getElementById('stage'), sec = document.getElementById('build'), count = document.getElementById('count');
-  const makers = [['Maya','#e2552d'],['Leo','#2d7be2'],['Aarav','#16a37f'],['Sofia','#b03fd8'],['Kai','#e29a2d'],['Nora','#d83f7a'],['Ravi','#3fb8d8'],['Elena','#6b4fe2'],['Tomás','#2da34b'],['Yuki','#e2442d'],['Ines','#a37f16'],['Omar','#2d5ee2'],['Priya','#d8553f'],['Jonah','#119e9e'],['Lena','#c23fd8'],['Sam','#5e8f1a'],['Anika','#e2742d'],['Felix','#3f6bd8'],['Zara','#d83f9e'],['Theo','#7a5a3a']];
-  const B = (x, y, w, h, html, cls = '', img = '') => ({ x, y, w, h, html, cls, img });
-  // the page the makers assemble (1200x720 artboard)
-  const els = [
-    B(40, 34, 150, 34, 'EMBER', 's-logo'),
-    B(520, 40, 360, 24, '<span style="margin-right:28px">Scents</span><span style="margin-right:28px">Gifts</span><span style="margin-right:28px">Studio</span>Journal', 's-nav'),
-    B(1030, 30, 130, 40, 'Shop now →', 's-pill'),
-    B(40, 120, 560, 140, 'Light that<br>smells like <em>home.</em>', 's-h1'),
-    B(40, 290, 470, 80, 'Hand-poured soy candles in small batches. Cotton wicks, clean 50-hour burn, poured and cured for two weeks before they reach you.', 's-p'),
-    B(40, 400, 190, 50, 'Shop the collection', 's-btn'),
-    B(250, 408, 200, 36, '★★★★★ <span style="color:#6b5c4c;font-size:13px;letter-spacing:0">2,140 reviews</span>', 's-stars'),
-    B(640, 110, 300, 400, '', 's-img', 'img/amber.jpg'),
-    B(960, 110, 200, 190, '', 's-img', 'img/c1.jpg'),
-    B(960, 320, 200, 190, '', 's-img', 'img/c4.jpg'),
-    B(660, 128, 120, 30, 'Bestseller', 's-tag'),
-    B(978, 470, 90, 30, '$28', 's-tag'),
-    B(40, 500, 270, 90, '<b>100% soy wax</b>Plant-based, slow and even melt.', 's-card'),
-    B(330, 500, 270, 90, '<b>Cotton wicks</b>No lead, no soot, no tunnelling.', 's-card'),
-    B(640, 530, 300, 60, '<b>Gift-ready</b>Every jar ships in a recycled box.', 's-card'),
-    B(960, 530, 200, 60, '<b>Free shipping</b>On orders over $60.', 's-card'),
-    B(40, 630, 300, 30, 'Small batch · 40 jars each', 's-note'),
-    B(380, 624, 160, 40, '<span style="font-size:13px;color:#8a7a68;font-family:Inter">from</span> $22', 's-price'),
-    B(700, 630, 260, 30, 'Cedar · Amber · Linen · Quiet', 's-note'),
-    B(1000, 624, 160, 40, 'Join the list', 's-pill'),
-  ];
-  els.forEach((e, i) => {
-    const d = document.createElement('div'); d.className = 'el ' + e.cls; const c = makers[i % makers.length][1];
-    d.style.cssText = `left:${e.x}px;top:${e.y}px;width:${e.w}px;height:${e.h}px;--c:${c};` + (e.img ? `background-image:url(${e.img})` : '');
-    d.innerHTML = e.html + '<div class="sel"><i></i><i></i><i></i><i></i></div>';
-    stage.appendChild(d); e.el = d; e.sel = d.querySelector('.sel'); e.c = c;
-  });
-  const curs = makers.map(([n, c], i) => {
-    const d = document.createElement('div'); d.className = 'cur'; d.style.setProperty('--c', c);
-    d.innerHTML = `<svg viewBox="0 0 20 20"><path d="M2 1 L2 16 L6 12 L9 19 L12 18 L9 11 L15 11 Z" fill="${c}" stroke="#fff" stroke-width="1.2"/></svg><span>${n}</span>`;
-    stage.appendChild(d);
-    const ang = i / makers.length * Math.PI * 2; // start positions around the artboard
-    return { el: d, sx: 600 + Math.cos(ang) * 640, sy: 360 + Math.sin(ang) * 400 };
-  });
-  const ease = t => t < 0 ? 0 : t > 1 ? 1 : 1 - Math.pow(1 - t, 3);
-  function fit() { const s = Math.min(innerWidth * 0.9 / 1200, (innerHeight - 200) / 720); stage.style.transform = `scale(${s})`; stage.style.marginTop = '70px'; }
-  fit(); addEventListener('resize', fit);
-  function render() {
-    const r = sec.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (sec.offsetHeight - innerHeight)));
-    const N = els.length; let placed = 0;
-    els.forEach((e, i) => {
-      const t0 = 0.04 + i / N * 0.8, dur = 0.07;          // this element's time slot
-      const fly = ease((p - (t0 - dur)) / dur);            // cursor flying to target
-      const pop = ease((p - t0) / 0.05);                   // element appearing
-      const hold = (p - t0) / 0.06;                        // selection box visible briefly
-      const cu = curs[i % curs.length];
-      const tx = e.x + e.w * 0.85, ty = e.y + e.h * 0.75;
-      // cursor: from start → target, then drift off after placing
-      const leave = ease((p - (t0 + 0.06)) / 0.12);
-      const cx = cu.sx + (tx - cu.sx) * fly, cy = cu.sy + (ty - cu.sy) * fly;
-      const ox = cx + (cu.sx - cx) * leave * 0.35, oy = cy + (cu.sy - cy) * leave * 0.35;
-      cu.el.style.transform = `translate(${ox}px,${oy}px)`;
-      cu.el.style.opacity = p > 0.97 ? 0 : Math.min(1, fly * 4) * (1 - leave * 0.6);
-      e.el.style.opacity = pop;
-      e.el.style.transform = `scale(${0.85 + 0.15 * pop})`;
-      e.sel.style.opacity = pop > 0 && hold < 1 && hold > 0 ? 1 : 0;
-      if (pop > 0.5) placed++;
+  const NAMES = [['Maya','#e2552d'],['Leo','#2d7be2'],['Aarav','#16a37f'],['Sofia','#b03fd8'],['Kai','#e29a2d'],['Nora','#d83f7a'],['Ravi','#3fb8d8'],['Elena','#6b4fe2'],['Tomás','#2da34b'],['Yuki','#e2442d'],['Ines','#a37f16'],['Omar','#2d5ee2'],['Priya','#d8553f'],['Jonah','#119e9e'],['Lena','#c23fd8'],['Sam','#5e8f1a'],['Anika','#e2742d'],['Felix','#3f6bd8'],['Zara','#d83f9e'],['Theo','#7a5a3a']];
+  const ease = t => t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 3);
+  const inout = t => t <= 0 ? 0 : t >= 1 ? 1 : t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const scenes = [...document.querySelectorAll('.scene')].map((sec, si) => {
+    const stick = sec.querySelector('.stick');
+    const pcs = [...sec.querySelectorAll('.pc')];
+    const log = document.createElement('div'); log.className = 'log'; stick.appendChild(log);
+    sec.style.height = `calc(100vh + ${Math.max(10, pcs.length) * 16}vh)`;
+    const items = pcs.map((el, i) => {
+      const [name, c] = NAMES[(i + si * 7) % NAMES.length];
+      el.style.setProperty('--c', c);
+      const sel = document.createElement('div'); sel.className = 'sel'; sel.innerHTML = '<i></i><i></i><i></i><i></i>'; el.appendChild(sel);
+      const cur = document.createElement('div'); cur.className = 'cur'; cur.style.setProperty('--c', c);
+      cur.innerHTML = `<svg viewBox="0 0 20 20"><path d="M2 1 L2 16 L6 12 L9 19 L12 18 L9 11 L15 11 Z" fill="${c}" stroke="#fff" stroke-width="1.2"/></svg><span>${name}</span>`;
+      stick.appendChild(cur);
+      const side = Math.floor(rnd() * 4), u = rnd();
+      return { el, sel, cur, name, label: el.dataset.label, side, u, rot: (rnd() - .5) * 26, gx: .25 + rnd() * .5, gy: .3 + rnd() * .4 };
     });
-    count.textContent = `${Math.min(20, placed)} / 20 makers · ${placed} of ${N} pieces placed`;
-    requestAnimationFrame(render);
+    return { sec, stick, items, log };
+  });
+  function measure() {
+    scenes.forEach(S => {
+      const W = S.stick.clientWidth, H = S.stick.clientHeight, sr = S.stick.getBoundingClientRect();
+      S.items.forEach(it => {
+        it.el.style.transform = 'none';
+        const r = it.el.getBoundingClientRect();
+        it.fx = r.left - sr.left; it.fy = r.top - sr.top; it.w = r.width; it.h = r.height;
+        // start just outside one of the four edges
+        const m = 80;
+        it.sx = [it.u * W, W + m, it.u * W, -m - it.w][it.side];
+        it.sy = [-m - it.h, it.u * H, H + m, it.u * H][it.side];
+        // exit point: back toward its edge, but offset
+        it.ex = [it.u * W * .8 + 40, W + 60, it.u * W * .8 + 40, -60][it.side];
+        it.ey = [-60, it.u * H * .8 + 40, H + 60, it.u * H * .8 + 40][it.side];
+      });
+    });
   }
-  requestAnimationFrame(render);
+  measure(); addEventListener('resize', measure); document.fonts && document.fonts.ready.then(measure);
+  addEventListener('load', measure);
+  function frame() {
+    const vh = innerHeight;
+    scenes.forEach(S => {
+      const r = S.sec.getBoundingClientRect();
+      if (r.bottom < -50 || r.top > vh + 50) return;
+      const p = reduce ? 1 : Math.min(1, Math.max(0, -r.top / (S.sec.offsetHeight - vh)));
+      const N = S.items.length, span = 0.8, carry = Math.min(0.22, 2.6 / N * 0.8 + 0.08);
+      let placed = 0, lastLabel = '', lastName = '';
+      S.items.forEach((it, i) => {
+        const t0 = (i / N) * (span - carry) + 0.02;        // pick-up time
+        const f = inout((p - t0) / carry);                 // 0 → 1 while carried
+        const lv = ease((p - t0 - carry - 0.01) / 0.1);    // cursor leaving
+        const gx = it.w * it.gx, gy = it.h * it.gy;        // grab point on the piece
+        const px = it.sx + (it.fx - it.sx) * f, py = it.sy + (it.fy - it.sy) * f;
+        const dx = px - it.fx, dy = py - it.fy;
+        if (f <= 0) { it.el.style.opacity = 0; it.el.style.transform = `translate(${it.sx - it.fx}px,${it.sy - it.fy}px)`; }
+        else {
+          it.el.style.opacity = 1;
+          const sc = 0.82 + 0.18 * f, rot = it.rot * (1 - f);
+          it.el.style.transform = f >= 1 ? 'none' : `translate(${dx}px,${dy}px) rotate(${rot}deg) scale(${sc})`;
+        }
+        it.sel.style.opacity = f > 0 && lv < 0.5 ? 1 : 0;
+        it.el.style.zIndex = f > 0 && f < 1 ? 30 : '';
+        // cursor: rides on the piece, then leaves
+        let cx, cy;
+        if (lv <= 0) { cx = px + gx; cy = py + gy; } else { cx = it.fx + gx + (it.ex - it.fx - gx) * lv; cy = it.fy + gy + (it.ey - it.fy - gy) * lv; }
+        const vis = (f > 0 || p > t0 - 0.03) && lv < 1;
+        it.cur.style.opacity = vis ? (f <= 0 ? 0.9 : 1) * (1 - lv) : 0;
+        if (f <= 0) { cx = it.sx + gx; cy = it.sy + gy; }
+        it.cur.style.transform = `translate(${cx}px,${cy}px)`;
+        if (f >= 1) { placed++; lastLabel = it.label; lastName = it.name; }
+      });
+      S.log.textContent = placed === 0 ? `20 makers online · scroll to build` : placed < N ? `${lastName} placed ${lastLabel} · ${placed}/${N}` : `Built by 20 makers · ${N}/${N} pieces`;
+      S.log.style.opacity = p > 0.98 ? 0.6 : 1;
+    });
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
 })();
+
 </script>
 </body>
 </html>
