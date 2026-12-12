@@ -1,5 +1,6 @@
 """Builds index.html: hero (object click momentum) + every section assembled by 20 cursors on scroll."""
 import html
+from fx_sections import FX_HTML, FX_CSS, FX_JS
 
 HERO_CSS = open('hero_css.txt').read()
 HERO_HTML = open('hero_html.txt').read()
@@ -77,7 +78,7 @@ def shop_track():
     return ('<section class="scene light" id="shop" data-mode="h"><div class="stick">'
             '<div class="htrack">'
             '<div class="hpanel">'
-            + piece('The collection · 8 scents', 'eyebrow', 'label')
+            + piece('04 · Agentic build — 8 scents', 'eyebrow', 'label')
             + piece('Eight scents.<br><em>Sideways.</em>', 'h2 hbig', 'headline')
             + piece('Keep scrolling down — the shelf slides left and the makers stock it as it goes.', 'sub', 'subtitle')
             + piece('<span>scroll</span><b>→</b>', 'arrow', 'arrow')
@@ -351,22 +352,26 @@ PAGE = f"""<!doctype html>
 <meta name="description" content="Hand-poured soy candles. Small batches, clean burn.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>{CSS}</style>
+<style>{CSS}{FX_CSS}</style>
 </head>
 <body>
 <nav>
   <a class="logo" href="#">EMBER</a>
-  <div class="links"><a href="#studio">Studio</a><a href="#shop">Shop</a><a href="#story">Story</a><a class="btn" href="#shop">Shop candles</a></div>
+  <div class="links"><a href="#light">Light</a><a href="#shop">Shop</a><a href="#tunnel">Made</a><a href="#story">Story</a><a class="btn" href="#shop">Shop candles</a></div>
 </nav>
 {HERO_HTML}
-{INTRO}
+{FX_HTML['light']}
+{FX_HTML['dust']}
 {shop_track()}
-{STORY}
-{MADE}
-{FOOT}
+{FX_HTML['flip']}
+{FX_HTML['tunnel']}
+{FX_HTML['story']}
+{FX_HTML['gift']}
+{FX_HTML['flood']}
 <script>
 {HERO_JS}
 {JS_SCENES}
+{FX_JS}
 </script>
 </body>
 </html>
